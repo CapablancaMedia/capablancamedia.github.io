@@ -1,0 +1,161 @@
+body {
+  font-family: "Quicksand", sans-serif;
+  font-weight: 400; 
+  
+}
+
+h1, h2, h3 {
+  font-weight: 700; 
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+
+
+
+/*Klassiek home toets*/
+
+#home-toets {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0;
+        cursor: pointer;
+        display: inline-block;
+        transition: transform 0.08s ease;
+        outline: none;
+        user-select: none; 
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    
+
+    /* Zorgt dat er bij hover of klikken GEEN grijze achtergrond of gloed verschijnt */
+    #home-toets:hover,
+    #home-toets:focus,
+    #home-toets:active {
+        background-color: transparent !important;
+        filter: none !important;
+    }
+
+    #home-toets img {
+        width: 100%;
+        height: auto;
+        display: block;
+        /* Zorgt dat puur wit in de afbeelding wegvalt tegen een witte pagina */
+        mix-blend-mode: multiply; 
+    }
+
+    /* Alleen een subtiele beweging omlaag bij het klikken, zonder kleurverandering */
+    #home-toets:active {
+        transform: translateY(3px) scale(0.97);
+    }
+
+    /*------------------------------------------------------------------------------------------------------------------*/
+
+
+/* Navigatiebalk styling */
+.navbar ul {
+    list-style-type: none;
+    margin: 0px;
+    padding: 0px;
+    display: flex;    
+    flex-wrap: wrap;        
+  align-items: center;
+}
+
+.navbar a {
+  position: relative; 
+  color: #000;
+  text-decoration: none;
+  padding: 15px 0; 
+  margin: 0 15px;    
+  display: block;
+  text-align: center;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px; 
+  background-color: rgb(241, 126, 72);
+  transform: scaleX(0);
+  transform-origin: left; 
+  transition: transform 0.3s ease; 
+}
+
+.navbar a:hover::after {
+  transform: scaleX(1);
+  
+}
+
+/*------------------------------------------------------------------------------------------------------------------*/
+
+
+/* H1 reuzen goliath tekst */
+
+.goliath {
+font-size: 16vw; 
+  font-weight: 900;
+  line-height: 0.85; 
+  letter-spacing: -0.04em; 
+  text-transform: uppercase;
+  margin-bottom:2.5rem ;
+  margin-top: 0;
+  width: 100%;
+  text-align: center;
+  color: rgb(221, 205, 185);
+}
+
+.goliath::first-letter {
+  color: rgb(170, 158, 158);
+} 
+
+/*------------------------------------------------------------------------------------------------------------------*/
+
+/* Options banners (Art,Animation,storyboarding,Webdesign */
+.options-banner {
+  padding-left: 0;
+  margin-left: 0;
+  
+}
+
+.options-banner > * {
+  margin: 0;
+}
+
+.options-banner img,
+.options-banner video {
+  aspect-ratio: 448 / 600;
+  height: auto;
+  object-fit: cover;
+}
+
+
+.banner-tekst {
+  font-size: x-large;
+  font-weight: bold;
+  color: rgb(170, 158, 158);
+  
+}
+
+
+/*------------------------------------------------------------------------------------------------------------------*/
+
+/*section color tekst (h2)*/
+.section-color {
+  color:rgb(241, 126, 72); 
+  text-align: center;
+  
+}
+
+
+

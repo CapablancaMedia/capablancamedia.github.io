@@ -147,6 +147,27 @@ font-size: 16vw;
   
 }
 
+figure.zoom_effect a {
+  display: inline-block;
+  overflow: hidden;
+}
+
+figure.zoom_effect a img,
+figure.zoom_effect a video {
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+figure.zoom_effect a:hover img,
+figure.zoom_effect a:hover video {
+  transform: scale(1.1);
+}
+
+figure.zoom_effect a:active img,
+figure.zoom_effect a:active video {
+  transform: scale(1.15);
+}
+
 
 /*------------------------------------------------------------------------------------------------------------------*/
 

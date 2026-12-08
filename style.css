@@ -178,5 +178,66 @@ figure.zoom_effect a:active video {
   
 }
 
+/*------------------------------------------------------------------------------------------------------------------*/
+/*section horizontal rule (paint bucket)*/
+
+
+.verf-scheiding {
+  
+  --schaal: 1;
+
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 40px 0;
+  overflow: hidden;
+}
+
+.verfpot-midden {
+  
+  width: calc(460px * var(--schaal));
+  max-width: 100%;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+    
+}
+
+.verf-zijbalk {
+  flex-grow: 1;
+  
+  
+  height: calc(96px * var(--schaal));
+  
+  background-image: url('pics/verf-druppels-herhaal.png');
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: auto 100%;
+  
+  
+  margin-bottom: calc(5px * var(--schaal));
+
+  .verf-zijbalk {
+ 
+
+  
+  filter: brightness(1.05) contrast(0.97) saturate(0.92);
+}
+
+}
+
+/* Responsive aanpassingen voor tablet en mobiel */
+@media (max-width: 768px) {
+  .verf-scheiding {
+    --schaal: 0.75;
+  }
+}
+
+@media (max-width: 480px) {
+  .verf-scheiding {
+    --schaal: 0.55;
+  }
+}
 
 

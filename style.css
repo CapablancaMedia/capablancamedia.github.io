@@ -16,7 +16,7 @@ img {
 
 
 
-
+/*----------------------navigatie menu--------------------------------------------------------------------------------------------*/
 
 /*Klassiek home toets*/
 
@@ -171,9 +171,9 @@ figure.zoom_effect a:active video {
 
 /*------------------------------------------------------------------------------------------------------------------*/
 
-/*section color tekst (h2)*/
+/*section color tekst (Over mij)*/
 .section-color {
-  color:rgb(241, 126, 72); 
+  color:rgb(170, 158, 158); 
   text-align: center;
   
 }
@@ -241,3 +241,105 @@ figure.zoom_effect a:active video {
 }
 
 
+
+
+/*------------------------------------------------------------------------------------------------------------------*/
+/*section Over mij*/
+
+
+/* Basis & Mobiel (kleiner dan 768px) */
+.over-mij-inhoud {
+  display: flex;
+  flex-direction: column; /* Zet tekst boven en afbeelding onder */
+  align-items: center;    /* Centreert de afbeelding op mobiel */
+  gap: 30px;              /* Witruimte tussen de tekst en de afbeelding */
+  max-width: 1000px;      /* Voorkomt extreem brede regels op grote schermen */
+  margin: 0 auto;         /* Centreert het hele blok op de pagina */
+  padding: 0 20px;        /* Zorgt dat tekst op mobiel niet tegen de schermrand plakt */
+}
+
+.over-mij-foto {
+  margin: 0;              /* Verwijdert standaard browser-marge van <figure> */
+  width: 100%;
+  max-width: 280px;       /* Mooi formaat voor op een telefoonscherm */
+}
+
+.over-mij-foto img {
+  width: 100%;            /* Maakt de afbeelding volledig responsive */
+  height: auto;           /* Voorkomt vervorming */
+  display: block;
+}
+
+/* Tablet & Desktop (768px en breder) */
+@media (min-width: 768px) {
+  .over-mij-inhoud {
+    flex-direction: row-reverse; /* Draait de volgorde om: afbeelding links, tekst rechts */
+    align-items: center;         /* Lijnt tekst verticaal netjes uit naast de foto */
+    gap: 50px;                   /* Iets ruimere witruimte op grotere schermen */
+  }
+
+  .over-mij-foto {
+    flex: 1;                     /* Neemt 1 deel van de breedte */
+    max-width: 350px;            /* Maximale grootte van je illustratie op desktop */
+  }
+
+  .over-mij-tekst {
+    flex: 2;                     /* Neemt 2 delen van de breedte (tekst is breder) */
+  }
+}
+
+
+#over-mij h2 {
+  font-size: 3.5rem; /* Ca. 56px */
+  margin-bottom: 40px;
+}
+
+@media (max-width: 767px) {
+  #over-mij h2 {
+    font-size: 2.5rem; /* Ca. 40px op mobiel */
+  }
+}
+
+
+
+
+
+
+/*Ouside the box afbeelding*/
+
+.tussen-afbeelding {
+  display: block;          
+  width: 150px;            
+  max-width: 100%;         
+  height: auto;            
+  margin:auto        
+  
+}
+
+
+/*nette fallback bij img verlies*/
+
+.tussen-afbeelding {
+  position: relative;
+  min-height: 100px;
+  overflow: visible; 
+}
+
+.tussen-afbeelding::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #e2b6b6;
+  z-index: 1; 
+}
+
+.tussen-afbeelding::after {
+  content: attr(alt);
+  position: absolute;
+  bottom: 50%;
+  left: 2%;
+  transform: translateX(-50%);
+  color: #333;
+  white-space: nowrap;
+  z-index: 2; 
+}

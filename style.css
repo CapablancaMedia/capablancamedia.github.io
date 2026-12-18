@@ -312,13 +312,13 @@ figure.zoom_effect a:active video {
 }
 
 
-#over-mij h2 {
+#over-mij h2, #projecten h2, #contact h2 {
   font-size: 3.5rem; /* Ca. 56px */
   margin-bottom: 40px;
 }
 
 @media (max-width: 767px) {
-  #over-mij h2 {
+  #over-mij h2, #projecten h2, #contact h2 {
     font-size: 2.5rem; /* Ca. 40px op mobiel */
   }
 }
@@ -409,3 +409,16 @@ figure.zoom_effect a:active video {
   border-radius: 50%;
   transform: rotate(-10deg);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -35,7 +35,7 @@ img {
 
     
 
-    /* Zorgt dat er bij hover of klikken GEEN grijze achtergrond of gloed verschijnt */
+    
     #home-toets:hover,
     #home-toets:focus,
     #home-toets:active {
@@ -47,11 +47,11 @@ img {
         width: 100%;
         height: auto;
         display: block;
-        /* Zorgt dat puur wit in de afbeelding wegvalt tegen een witte pagina */
+        
         mix-blend-mode: multiply; 
     }
 
-    /* Alleen een subtiele beweging omlaag bij het klikken, zonder kleurverandering */
+    
     #home-toets:active {
         transform: translateY(3px) scale(0.97);
     }
@@ -250,23 +250,23 @@ figure.zoom_effect a:active video {
 /* Basis & Mobiel (kleiner dan 768px) */
 .over-mij-inhoud {
   display: flex;
-  flex-direction: column; /* Zet tekst boven en afbeelding onder */
-  align-items: center;    /* Centreert de afbeelding op mobiel */
-  gap: 30px;              /* Witruimte tussen de tekst en de afbeelding */
-  max-width: 1000px;      /* Voorkomt extreem brede regels op grote schermen */
-  margin: 0 auto;         /* Centreert het hele blok op de pagina */
-  padding: 0 20px;        /* Zorgt dat tekst op mobiel niet tegen de schermrand plakt */
+  flex-direction: column; 
+  align-items: center;    
+  gap: 30px;              
+  max-width: 1000px;      
+  margin: 0 auto;         
+  padding: 0 20px;        
 }
 
 .over-mij-foto {
-  margin: 0;              /* Verwijdert standaard browser-marge van <figure> */
+  margin: 0;              
   width: 100%;
-  max-width: 280px;       /* Mooi formaat voor op een telefoonscherm */
+  max-width: 280px;       
 }
 
 .over-mij-foto img {
-  width: 100%;            /* Maakt de afbeelding volledig responsive */
-  height: auto;           /* Voorkomt vervorming */
+  width: 100%;            
+  height: auto;           
   display: block;
 }
 
@@ -279,35 +279,35 @@ figure.zoom_effect a:active video {
 /* Tablet & Desktop (768px en breder) */
 @media (min-width: 768px) {
   .over-mij-inhoud {
-    flex-direction: row-reverse; /* Draait de volgorde om: afbeelding links, tekst rechts */
-    align-items: center;         /* Lijnt tekst verticaal netjes uit naast de foto */
-    gap: 50px;                   /* Iets ruimere witruimte op grotere schermen */
+    flex-direction: row-reverse; 
+    align-items: center;         
+    gap: 50px;                   
   }
 
   .over-mij-inhoud.over-mij-omgekeerd {
-    flex-direction: row;         /* Tekst links, afbeelding rechts */
+    flex-direction: row;         
   }
 
   .over-mij-omgekeerd .over-mij-foto {
-    flex: 1.5;                   /* Geeft de bureau-foto meer aandeel */
-    max-width: 500px;            /* Maakt de afbeelding aanzienlijk groter */
+    flex: 1.5;                   
+    max-width: 500px;            
   }
 
   .over-mij-omgekeerd .over-mij-tekst {
-    flex: 1;                     /* Brengt de tekstverhouding in balans */
+    flex: 1;                     
   }
 
   .over-mij-inhoud + .over-mij-inhoud {
-    margin-top: 50px;            /* Nette tussenruimte tussen de twee blokken */
+    margin-top: 50px;            
   }
 
   .over-mij-foto {
-    flex: 1;                     /* Neemt 1 deel van de breedte */
-    max-width: 350px;            /* Maximale grootte van je illustratie op desktop */
+    flex: 1;                     
+    max-width: 350px;            
   }
 
   .over-mij-tekst {
-    flex: 2;                     /* Neemt 2 delen van de breedte (tekst is breder) */
+    flex: 2;                     
   }
 }
 
@@ -413,6 +413,87 @@ figure.zoom_effect a:active video {
 
 
 
+/*------------------------------------------------------------------------------------------------------------------*/
+/*Contactgegevens druppels (naam,email en tel*/
+
+
+
+
+
+.druppel-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 24px 8px;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Altijd 3 druppels naast elkaar, ook op mobiel */
+.druppel-lijst {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 24px);
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* De druppelvorm zonder schaduw, mét hover-beweging */
+.druppel-item {
+  aspect-ratio: 1 / 1;
+  border-radius: 0 50% 50% 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(6px, 2.5vw, 24px);
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+/* Beweegt subtiel omhoog als je met de muis over de druppel gaat */
+.druppel-item:hover {
+  transform: translateY(-4px);
+}
+
+/* kleuren per druppel */
+.druppel-naam {
+  background-color: #ccc6b1;
+}
+
+.druppel-email {
+  background-color: #f1e2c0;
+}
+
+.druppel-tel {
+  background-color: #f7dfbd;
+}
+
+/* Opmaak van de termen (dt) */
+.druppel-item dt {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.55rem, 1.8vw, 0.9rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7c7465;
+  margin-bottom: clamp(2px, 0.8vw, 6px);
+  white-space: nowrap;
+}
+
+
+.druppel-item dd {
+  font-family: 'Quicksand', sans-serif;
+  margin: 0;
+  font-size: clamp(0.54rem, 2.15vw, 1.15rem);
+  font-weight: 700;
+  color: #3d382f;
+  white-space: nowrap;
+  line-height: 1.25;
+}
 
 
 
@@ -422,3 +503,147 @@ figure.zoom_effect a:active video {
 
 
 
+
+
+
+
+
+
+
+
+
+/*------------------------------------------------------------------------------------------------------------------*/
+/* Projectkaarten sectie */
+
+:root {
+  
+  --kleur-kaart-1: #e28525;
+  --kleur-kaart-2: #016972;
+  --kleur-kaart-3: #00403f;
+  --kaart-tekst: #ffffff;
+  --kaart-knop-bg: #f2f2f2;
+}
+
+.projecten-container {
+  display: flex;
+  flex-direction: row;
+  max-width: 1000px; 
+  margin: 40px auto 0 auto;
+  padding: 0 20px;   
+  box-sizing: border-box;
+}
+
+.project-kaart {
+  flex: 1;
+  padding: 0 2rem 2.5rem 2rem; 
+  color: var(--kaart-tekst);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  overflow: hidden; 
+  transition: transform 0.25s ease, border-radius 0.25s ease;
+}
+
+.kaart-1 {
+  background-color: var(--kleur-kaart-1);
+  border-radius: 10px 0 0 10px;
+}
+
+.kaart-2 {
+  background-color: var(--kleur-kaart-2);
+}
+
+.kaart-3 {
+  background-color: var(--kleur-kaart-3);
+  border-radius: 0 10px 10px 0;
+}
+
+
+.project-kaart:hover {
+  transform: scale(1.04);
+  z-index: 2;
+  border-radius: 10px;
+}
+
+.icoon-cirkel {
+  width: calc(100% + 4rem);
+  margin-left: -2rem;
+  aspect-ratio: 1 / 1; 
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+}
+
+.icoon-cirkel img,
+.icoon-cirkel img.foto-vullend {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  padding: 0;        
+  display: block;
+}
+
+
+
+/* Titel & tekst */
+.project-kaart h3 {
+  font-size: 1.65rem;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.project-kaart p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+
+.badge {
+  background-color: rgba(255, 255, 255, 0.22);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* Knop onderaan de kaart */
+.kaart-knop {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--kaart-knop-bg);
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid var(--kaart-knop-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.kaart-1 .kaart-knop { color: var(--kleur-kaart-1); }
+.kaart-2 .kaart-knop { color: var(--kleur-kaart-2); }
+.kaart-3 .kaart-knop { color: var(--kleur-kaart-3); }
+
+.kaart-knop:hover {
+  background-color: transparent;
+  color: var(--kaart-tekst);
+}
+
+/* Responsive voor tablet & mobiel */
+@media (max-width: 767px) {
+  .projecten-container {
+    flex-direction: column;
+    max-width: 450px;
+  }
+
+  .kaart-1 {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .kaart-3 {
+    border-radius: 0 0 10px 10px;
+  }
+}

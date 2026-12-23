@@ -727,8 +727,11 @@ figure.zoom_effect a:active video {
 
 
 .bulb {
-  margin: 0;           
+  margin: -20px 0 0 0;  /* Trekt het peertje 20px omhoog achter de tabel (pas -20px aan naar wens) */
+  position: relative;   /* Nodig om z-index te laten werken */
+  z-index: -1;          /* Plaatst het peertje achter de bovenstaande tabel */
 }
+
 
 .bulb img {
   display: block;

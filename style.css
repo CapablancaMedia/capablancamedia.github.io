@@ -517,10 +517,10 @@ figure.zoom_effect a:active video {
 
 :root {
   
-  --kleur-kaart-1: #e28525;
-  --kleur-kaart-2: #016972;
-  --kleur-kaart-3: #00403f;
-  --kaart-tekst: #ffffff;
+  --kleur-kaart-1: #ccc6b1;
+  --kleur-kaart-2: #a79d87;
+  --kleur-kaart-3: #caaa7d;
+  --kaart-tekst: #463535;
   --kaart-knop-bg: #f2f2f2;
 }
 
@@ -598,7 +598,7 @@ figure.zoom_effect a:active video {
   line-height: 1.65;
   margin-top: 0;
   margin-bottom: 2.5rem;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgb(36, 32, 25);
 }
 
 
@@ -623,9 +623,10 @@ figure.zoom_effect a:active video {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.kaart-1 .kaart-knop { color: var(--kleur-kaart-1); }
-.kaart-2 .kaart-knop { color: var(--kleur-kaart-2); }
-.kaart-3 .kaart-knop { color: var(--kleur-kaart-3); }
+.kaart-knop {
+  color: #3d382f; 
+}
+
 
 .kaart-knop:hover {
   background-color: transparent;
@@ -647,3 +648,92 @@ figure.zoom_effect a:active video {
     border-radius: 0 0 10px 10px;
   }
 }
+
+
+/*------------------------------------------------------------------------------------------------------------------*/
+/* Trainee leervoortgang tabel */
+
+
+
+
+.tabel-wrapper {
+  overflow-x: auto;
+  padding: 8px;
+}
+
+.voortgang {
+  width: 100%;
+  max-width: 750px;
+  border-collapse: separate;
+  border-spacing: 12px 0;
+  font-family: 'Quicksand', sans-serif;
+  color: #463535;
+  text-align: center;
+  margin:40px auto 0;
+}
+
+.voortgang caption {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.voortgang th {
+  padding: 16px;
+  border-radius: 12px 12px 0 0;
+  font-weight: 700;
+}
+
+.voortgang th:nth-child(1) { background: #ccc6b1; }
+.voortgang th:nth-child(2) { background: #caaa7d; }
+.voortgang th:nth-child(3) { background: #a79d87; color: #f2f2f2; }
+
+.voortgang td {
+  padding: 16px;
+  border-bottom: 1px solid #ccc6b1;
+}
+
+.voortgang td:nth-child(1) { background: #f2f2f2; }
+.voortgang td:nth-child(2) { background: rgba(202, 170, 125, 0.15); }
+.voortgang td:nth-child(3) { background: rgba(167, 157, 135, 0.15); }
+
+.voortgang tbody tr {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.voortgang tbody tr:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(70, 53, 53, 0.15);
+}
+
+.voortgang .opmerking td {
+  background: #463535;
+  color: #f2f2f2;
+  font-style: italic;
+  border-radius: 0 0 12px 12px;
+  border-bottom: none;
+}
+
+@media (max-width: 600px) {
+  .voortgang {
+    border-spacing: 4px 0;
+    font-size: 0.9rem;
+  }
+  .voortgang th, .voortgang td {
+    padding: 10px 6px;
+  }
+}
+
+
+
+.bulb {
+  margin: 0;           
+}
+
+.bulb img {
+  display: block;
+  width: 25%;          
+  height: auto;        
+  margin: 0 auto;
+}
+

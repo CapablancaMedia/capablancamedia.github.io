@@ -732,8 +732,11 @@ figure.zoom_effect a:active video {
 
 .bulb img {
   display: block;
-  width: 25%;          
-  height: auto;        
+  width: 35%;          /* Jouw gekozen percentage voor grotere schermen */
+  min-width: 280px;    /* Zorgt dat hij op mobiel nooit kleiner wordt dan 280px (pas aan naar wens) */
+  max-width: 25%;     /* Voorkomt dat hij op hele smalle schermen buiten het beeld steekt */
+  height: auto;
   margin: 0 auto;
 }
+
 
